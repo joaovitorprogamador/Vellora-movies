@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>VELLORA Móveis — Conforto, elegância e qualidade para o seu lar</title>
+<meta name="description" content="VELLORA Móveis: móveis planejados e soluções que transformam ambientes. Veja fotos, descrição e preço, monte seu carrinho e envie o pedido pronto pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f0e6; --bg2:#fbf7ef; --card:#f3e9da; --ink:#2b2118; --muted:#7d6c59;
+    --tan:#e6c69c; --tan-d:#d9b27e; --line:#e7dac6; --green:#1ebe5d; --green-d:#17a34e;
+    --sans:"Archivo",system-ui,-apple-system,sans-serif;
+    --serif:"Cormorant Garamond",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+  @media(max-width:640px){.wrap{padding:0 16px}}
+
+  header{position:sticky;top:0;z-index:40;background:rgba(251,247,239,.97);backdrop-filter:blur(8px)}
+  .head-in{display:flex;align-items:center;gap:30px;height:78px}
+  .logo{display:flex;align-items:center;gap:11px;flex:none;min-height:44px}
+  .logo .v{font-family:var(--serif);font-size:46px;line-height:.9;font-weight:600;position:relative}
+  .logo .v::after{content:"✦";position:absolute;top:0;right:-10px;font-size:12px;color:var(--tan-d)}
+  .logo .name{font-family:var(--serif);font-size:25px;letter-spacing:.16em;line-height:1;font-weight:600}
+  .logo .sub{font-size:9px;letter-spacing:.62em;color:var(--muted);margin-top:4px}
+  nav.main{display:flex;gap:30px;margin-left:14px}
+  nav.main a{font-size:15px;font-weight:500;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+  nav.main a.on{font-weight:700;border-bottom:2px solid var(--ink)}
+  nav.main a:hover{color:#8a6a3f}
+  .search{margin-left:auto;display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:0 18px;height:44px;background:#fff;width:250px}
+  .search:focus-within{border-color:var(--tan-d)}
+  .search svg{width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;flex:none;order:2}
+  .search input{border:0;outline:0;background:none;font-family:inherit;font-size:14px;width:100%;color:var(--ink)}
+  .head-icons{display:flex;align-items:center;gap:4px;flex:none}
+  .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+  .icon-btn:hover{background:var(--card)}
+  .icon-btn svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  #menu-btn{display:none}
+  #search-toggle{display:none}
+  @media(max-width:1020px){
+    nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg2);flex-direction:column;gap:0;padding:10px 20px 18px;border-bottom:1px solid var(--line);margin:0}
+    nav.main.open{display:flex}
+    nav.main a{padding:13px 2px;border-bottom:1px solid var(--line)}
+    nav.main a.on{border-bottom:1px solid var(--line)}
+    #menu-btn{display:grid}
+    .search{width:200px}
+  }
+  @media(max-width:640px){
+    .head-in{gap:8px;height:66px}
+    .logo .v{font-size:36px}.logo .name{font-size:20px}.logo .sub{font-size:7.5px}
+    .search{display:none;position:absolute;top:100%;left:16px;right:16px;width:auto;z-index:5;box-shadow:0 14px 30px rgba(80,58,30,.16)}
+    .search.open{display:flex}
+    #search-toggle{display:grid}
+    .icon-btn{width:42px;height:42px}
+  }
+
+  .hero{position:relative;border-radius:6px;overflow:hidden;min-height:470px;display:flex;align-items:center;background:#4a3826}
+  .hero .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+  .hero .slide.on{opacity:1}
+  .hero .slide img{width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,29,17,.82) 0%,rgba(43,29,17,.62) 34%,rgba(43,29,17,.08) 62%,transparent 78%)}
+  .hero .txt{position:relative;z-index:2;color:#fff;padding:56px 84px;max-width:620px}
+  .hero .tag{font-size:12px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;margin-bottom:18px;color:#f3e3cb}
+  .hero h1{font-family:var(--serif);font-size:clamp(38px,4.6vw,58px);font-weight:600;line-height:1.08}
+  .hero p{font-size:16.5px;line-height:1.55;margin:20px 0 30px;max-width:380px;color:#f7efe2}
+  .btn-tan{display:inline-flex;align-items:center;gap:10px;background:var(--tan);color:var(--ink);font-weight:600;font-size:15.5px;padding:15px 28px;border-radius:999px;min-height:52px;transition:.2s}
+  .btn-tan:hover{background:var(--tan-d)}
+  .hero .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;background:#171310;color:#fff;display:grid;place-items:center;font-size:20px;line-height:1}
+  .hero .arrow:hover{background:#000}
+  .hero .arrow.prev{left:20px}.hero .arrow.next{right:20px}
+  .hero .dots{position:absolute;left:84px;bottom:26px;z-index:3;display:flex;gap:8px}
+  .hero .dots button{width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.55);padding:0;transition:.25s}
+  .hero .dots button.on{width:30px;background:#fff}
+  @media(max-width:760px){
+    .hero{min-height:400px;border-radius:0;margin:0 -16px}
+    .hero::after{background:linear-gradient(90deg,rgba(43,29,17,.78) 0%,rgba(43,29,17,.45) 55%,rgba(43,29,17,.05) 90%)}
+    .hero .txt{padding:40px 26px 64px;max-width:88%}
+    .hero h1{font-size:34px}
+    .hero p{font-size:15px;margin:14px 0 22px}
+    .hero .arrow{display:none}
+    .hero .dots{left:26px;bottom:22px}
+  }
+
+  .cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;padding:34px 0 6px}
+  .cat-card{background:var(--card);border-radius:16px;padding:14px 10px 16px;text-align:center;transition:.2s;min-height:44px}
+  .cat-card:hover{background:#efe0cb;transform:translateY(-2px)}
+  .cat-card img{width:100%;aspect-ratio:1.42;object-fit:cover;border-radius:10px}
+  .cat-card span{display:block;font-size:14.5px;font-weight:600;line-height:1.25;margin-top:12px}
+  .cat-card.sel{outline:2px solid var(--tan-d);outline-offset:-2px}
+  @media(max-width:1020px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:640px){.cats{gap:10px;padding-top:22px}.cat-card{padding:9px 6px 12px;border-radius:13px}.cat-card span{font-size:12.5px;margin-top:8px}}
+
+  .section{padding:44px 0 6px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
+  .sec-head .tag{font-size:11.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(30px,3.8vw,42px);font-weight:600;line-height:1.12}
+  .btn-black{display:inline-flex;align-items:center;gap:9px;background:#171310;color:#fff;font-weight:600;font-size:14.5px;padding:13px 24px;border-radius:999px;min-height:48px;flex:none;transition:.2s}
+  .btn-black:hover{background:#000}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  @media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr);gap:26px}.sec-head{flex-direction:column;align-items:flex-start;gap:14px}.btn-black{padding:11px 18px;font-size:13.5px;min-height:44px}}
+  .card .ph{display:block;border-radius:14px;overflow:hidden;background:var(--card)}
+  .card .ph img{width:100%;aspect-ratio:1.42;object-fit:cover;transition:transform .5s ease}
+  .card:hover .ph img{transform:scale(1.04)}
+  .card .info{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:15px 2px 0}
+  .card h3{font-size:15px;font-weight:500;line-height:1.35}
+  .card .from{font-size:12px;color:var(--muted);margin-top:5px}
+  .card .price{font-size:18.5px;font-weight:800;margin-top:3px;white-space:nowrap}
+  .card .go{flex:none;width:36px;height:36px;border-radius:50%;background:#171310;color:#fff;display:grid;place-items:center;font-size:16px;transition:.2s}
+  .card:hover .go{background:var(--green-d)}
+  .card-link{display:block;border-radius:14px}
+  .card-link:focus-visible{outline:2px solid var(--tan-d);outline-offset:4px}
+  .card .ver{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:#8a6a3f}
+  .card:hover .ver{text-decoration:underline}
+  .no-results{display:none;text-align:center;color:var(--muted);padding:36px 0;font-size:16px}
+
+  .trust-bar{margin:48px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .trust-item{display:flex;align-items:center;justify-content:center;gap:12px;padding:24px 12px;font-size:14.5px;font-weight:600;text-align:left}
+  .trust-item + .trust-item{border-left:1px solid var(--line)}
+  .trust-item svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  @media(max-width:760px){.trust-bar{grid-template-columns:1fr 1fr}.trust-item{justify-content:flex-start;padding:18px 14px;font-size:13.5px}.trust-item:nth-child(3){border-left:0}.trust-item:nth-child(n+3){border-top:1px solid var(--line)}}
+
+  .about{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+  .about .ph{min-height:320px}
+  .about .ph img{width:100%;height:100%;object-fit:cover}
+  .about .txt{padding:46px 48px;display:flex;flex-direction:column;justify-content:center}
+  .about .tag{font-size:11.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .about h2{font-family:var(--serif);font-size:clamp(30px,3.6vw,40px);font-weight:600;line-height:1.14}
+  .about p{color:#5c4d3b;font-size:16px;line-height:1.65;margin:16px 0 28px;max-width:460px}
+  @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about .ph{min-height:210px;max-height:250px}.about .txt{padding:30px 24px 36px}}
+
+  footer{margin-top:60px;background:#241a11;color:#e9dcc6}
+  .foot-in{display:flex;flex-wrap:wrap;gap:34px;justify-content:space-between;padding:46px 0 40px}
+  footer .name{font-family:var(--serif);letter-spacing:.2em;font-size:24px;font-weight:600;color:#fff}
+  footer .sub{font-size:9px;letter-spacing:.62em;color:#b9a583;margin-top:5px}
+  footer p{font-size:14.5px;line-height:1.7;color:#cdbb9c;margin-top:14px;max-width:320px}
+  footer h4{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#b9a583;margin-bottom:16px}
+  footer .col a{display:block;font-size:15px;padding:6px 0;color:#e9dcc6}
+  footer .col a:hover{color:#fff}
+  .foot-base{border-top:1px solid rgba(233,220,198,.16);padding:18px 0 24px;font-size:13px;color:#a8926f;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+
+  /* Carrinho flutuante: sempre visível no canto, com o número de itens */
+  .cart-float{position:fixed;right:24px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;
+    display:flex;align-items:center;gap:10px;background:#171310;color:#fdf9f1;font-weight:700;font-size:16px;
+    height:60px;padding:0 22px 0 24px;border-radius:999px;box-shadow:0 14px 32px rgba(36,26,17,.38);transition:.2s}
+  .cart-float:hover{background:#000;transform:translateY(-2px)}
+  .cart-float svg{width:24px;height:24px;stroke:#fdf9f1;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .cart-float-count{min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#5c4d3b;color:#fdf9f1;
+    font-size:15px;font-weight:800;display:grid;place-items:center;line-height:1;transition:.2s}
+  .cart-float.has-items .cart-float-count{background:var(--green)}
+  .cart-float-count.bump{animation:bump .35s ease}
+  @media(max-width:640px){
+    .cart-float{right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      height:58px;padding:0 18px 0 20px;font-size:15.5px}
+  }
+
+  .btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:var(--green);color:#fff;font-weight:700;font-size:16.5px;padding:16px 28px;border-radius:999px;min-height:56px;transition:.2s}
+  .btn-wa:hover{background:var(--green-d)}
+  .btn-wa svg{width:24px;height:24px;fill:#fff;flex:none}
+  .btn-wa.full{width:100%}
+
+  #product-view{display:none}
+  body.on-product #home-view{display:none}
+  body.on-product #product-view{display:block}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 0 18px;font-size:13.5px;color:var(--muted)}
+  .crumb a:hover{color:var(--ink)}
+  .crumb b{color:var(--ink);font-weight:600}
+  .prod{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+  .prod>*{min-width:0}
+  @media(min-width:900px){.prod{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:52px;align-items:start}}
+  .gallery .main{position:relative;border-radius:16px;overflow:hidden;background:var(--card)}
+  .gallery .main img{width:100%;aspect-ratio:1.3;object-fit:cover;transition:transform .45s ease}
+  .gal-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;
+    background:rgba(23,19,16,.88);color:#fff;display:grid;place-items:center;font-size:23px;line-height:1;transition:.2s}
+  .gal-arrow:hover{background:#000}
+  .gal-arrow.prev{left:16px}.gal-arrow.next{right:16px}
+  .gal-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;z-index:3;display:flex;gap:7px;
+    background:rgba(23,19,16,.45);border-radius:999px;padding:8px 11px}
+  .gal-dots button{width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.55);padding:0;transition:.25s}
+  .gal-dots button.on{width:26px;background:#fff}
+  .gal-count{position:absolute;top:14px;right:14px;z-index:3;background:rgba(23,19,16,.72);color:#fff;
+    font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 12px}
+  @media(max-width:640px){.gal-arrow{width:42px;height:42px}.gal-arrow.prev{left:10px}.gal-arrow.next{right:10px}}
+  .thumbs{display:flex;gap:12px;margin-top:12px}
+  .thumb{width:86px;height:68px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;flex:none;background:var(--card)}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb.on{border-color:var(--tan-d)}
+  .prod .cat-name{font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .prod h1{font-family:var(--serif);font-size:clamp(34px,5vw,46px);font-weight:600;line-height:1.12;margin:10px 0 8px}
+  .prod .sub{color:#5c4d3b;font-size:16px;line-height:1.6}
+  .price-box{border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:24px;background:var(--bg2)}
+  .price-box .from{font-size:13px;color:var(--muted)}
+  .price-box .price{font-size:40px;font-weight:800;line-height:1.1}
+  .price-box .price small{font-size:14px;font-weight:700;color:var(--green-d)}
+  .price-box .install{color:#5c4d3b;font-size:15px;margin-top:5px}
+  .opt-label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5c4d3b;margin:26px 0 12px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:11px 20px;font-size:15px;font-weight:500;min-height:44px;transition:.15s}
+  .chip.sel{background:var(--ink);color:#fdf9f1;border-color:var(--ink)}
+  .prod .btn-wa{margin-top:26px}
+  .trust{display:flex;gap:12px;align-items:flex-start;margin-top:18px;color:#5c4d3b;font-size:14.5px;line-height:1.5}
+  .trust svg{width:22px;height:22px;stroke:#8a6a3f;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:1px}
+  .frete{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+  .frete label{font-size:14.5px;font-weight:700;display:block;margin-bottom:10px}
+  .frete .row{display:flex;gap:10px}
+  .frete input{flex:1;border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-family:inherit;font-size:16px;outline:none;min-width:0;background:#fff}
+  .frete input:focus{border-color:var(--tan-d)}
+  .frete button{background:var(--ink);color:#fdf9f1;font-weight:700;font-size:15px;border-radius:12px;padding:13px 22px;min-height:50px;flex:none}
+  .frete p{color:var(--muted);font-size:13px;margin-top:9px}
+  .details{margin-top:52px;border-top:1px solid var(--line)}
+  .acc{border-bottom:1px solid var(--line)}
+  .acc > button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;font-family:var(--serif);font-size:24px;font-weight:600;padding:22px 2px;min-height:56px}
+  .acc > button .chev{transition:.25s;color:#8a6a3f;font-size:24px;font-family:var(--sans);font-weight:400}
+  .acc.open > button .chev{transform:rotate(45deg)}
+  .acc .body{display:none;padding:0 2px 26px;color:#4d4030;font-size:16px;line-height:1.7;max-width:780px}
+  .acc.open .body{display:block}
+  .acc .body h4{font-size:15px;margin:20px 0 8px;color:var(--ink)}
+  .acc .body ul{list-style:none}
+  .acc .body li{padding:5px 0 5px 24px;position:relative}
+  .acc .body li::before{content:"✓";position:absolute;left:0;color:var(--green-d);font-weight:700}
+  .back-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:var(--card);font-weight:700;font-size:14.5px;padding:11px 19px;border-radius:999px;min-height:44px;transition:.2s}
+  .back-link:hover{background:#efe0cb}
+  .desc-block{padding:28px 2px 26px;color:#4d4030;font-size:16px;line-height:1.7;max-width:780px}
+  .desc-block h2{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ink);margin-bottom:14px}
+  .desc-block h4{font-size:15px;margin:20px 0 8px;color:var(--ink)}
+  .desc-block ul{list-style:none}
+  .desc-block li{padding:5px 0 5px 24px;position:relative}
+  .desc-block li::before{content:"✓";position:absolute;left:0;color:var(--green-d);font-weight:700}
+  .more{padding:48px 0 10px}
+  @media(min-width:1021px){.more .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  /* Carrinho */
+  .card{display:flex;flex-direction:column}
+  .card-actions{margin-top:13px}
+  .add-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid var(--ink);
+    border-radius:999px;padding:12px 18px;font-size:14.5px;font-weight:700;min-height:48px;transition:.2s;background:transparent}
+  .add-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .add-btn:hover{background:var(--ink);color:#fdf9f1}
+  .add-btn.added{background:var(--green-d);border-color:var(--green-d);color:#fff}
+  #cart-open{position:relative}
+  .cart-count{position:absolute;top:2px;right:0;min-width:21px;height:21px;padding:0 6px;border-radius:999px;
+    background:var(--green-d);color:#fff;font-size:12px;font-weight:800;display:none;place-items:center;line-height:1}
+  .cart-count.show{display:grid}
+  .cart-count.bump{animation:bump .35s ease}
+  @keyframes bump{40%{transform:scale(1.35)}}
+  .qty-row{display:flex;align-items:center;gap:16px;margin-top:26px}
+  .qty-row .opt-label{margin:0}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg2);overflow:hidden}
+  .qty button{width:46px;height:48px;font-size:21px;font-weight:600;display:grid;place-items:center}
+  .qty button:hover{background:var(--card)}
+  .qty output{min-width:36px;text-align:center;font-size:16.5px;font-weight:800}
+  .buy-actions{margin-top:18px}
+  .btn-cart{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid var(--ink);
+    border-radius:999px;padding:16px 20px;font-size:16.5px;font-weight:700;min-height:58px;transition:.2s;
+    background:var(--ink);color:#fdf9f1}
+  .btn-cart svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .btn-cart:hover{background:#000}
+  .cart-overlay{position:fixed;inset:0;background:rgba(36,26,17,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+  .cart-overlay.open{opacity:1;pointer-events:auto}
+  .cart-drawer{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(440px,100vw);background:var(--bg2);
+    display:flex;flex-direction:column;transform:translateX(105%);visibility:hidden;
+    transition:transform .3s ease,visibility 0s linear .3s;
+    box-shadow:-18px 0 44px rgba(43,29,17,.25)}
+  .cart-drawer.open{transform:none;visibility:visible;transition:transform .3s ease}
+  .cart-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px 16px;border-bottom:1px solid var(--line)}
+  .cart-head h2{font-family:var(--serif);font-size:29px;font-weight:600;line-height:1.1}
+  .cart-head p{color:var(--muted);font-size:13.5px;margin-top:3px}
+  .cart-close{width:44px;height:44px;border-radius:50%;background:var(--card);font-size:19px;display:grid;place-items:center;flex:none}
+  .cart-close:hover{background:#efe0cb}
+  .cart-items{flex:1;overflow-y:auto;padding:8px 22px;overscroll-behavior:contain}
+  .cart-empty{text-align:center;padding:52px 10px;color:var(--muted)}
+  .cart-empty svg{width:54px;height:54px;stroke:var(--tan-d);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 16px}
+  .cart-empty h3{font-family:var(--serif);font-size:25px;color:var(--ink);font-weight:600;margin-bottom:8px}
+  .cart-empty p{font-size:15px;line-height:1.55;margin-bottom:22px}
+  .cart-item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .cart-item .ph{border-radius:12px;overflow:hidden;background:var(--card);height:76px}
+  .cart-item .ph img{width:100%;height:100%;object-fit:cover}
+  .cart-item h3{font-size:15.5px;font-weight:700;line-height:1.3;padding-right:4px}
+  .cart-item .meta{color:var(--muted);font-size:13px;line-height:1.5;margin-top:3px}
+  .cart-item .line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;flex-wrap:wrap}
+  .cart-item .qty button{width:38px;height:40px;font-size:18px}
+  .cart-item .qty output{min-width:30px;font-size:15px}
+  .cart-item .line-total{font-size:16.5px;font-weight:800;white-space:nowrap}
+  .cart-item .unit{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .cart-remove{color:#a13d2d;font-size:13px;font-weight:700;padding:8px 2px;min-height:36px}
+  .cart-remove:hover{text-decoration:underline}
+  .cart-foot{border-top:1px solid var(--line);padding:18px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--bg2)}
+  .cart-data{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;margin-bottom:16px}
+  .cart-data label{font-size:12.5px;font-weight:700;color:#5c4d3b;display:block}
+  .cart-data input{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:11px;padding:12px 14px;
+    font-family:inherit;font-size:15.5px;outline:none;background:#fff;color:var(--ink)}
+  .cart-data input:focus{border-color:var(--tan-d)}
+  .cart-total{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .cart-total .lbl{font-size:14.5px;font-weight:600;color:#5c4d3b}
+  .cart-total .val{font-size:26px;font-weight:800;white-space:nowrap}
+  .cart-install{color:var(--muted);font-size:13.5px;text-align:right;margin:2px 0 15px}
+  .cart-note{color:var(--muted);font-size:13px;line-height:1.5;text-align:center;margin-top:12px}
+  .cart-links{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
+  .cart-links button{font-size:13.5px;font-weight:700;color:#8a6a3f;padding:10px 2px;min-height:40px}
+  .cart-links button:hover{text-decoration:underline}
+  .cart-links .clear{color:#a13d2d}
+  .toast{position:fixed;left:50%;bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,0);z-index:70;background:#241a11;color:#fdf9f1;border-radius:999px;
+    display:none;align-items:center;gap:16px;padding:12px 14px 12px 22px;font-size:15px;font-weight:600;
+    box-shadow:0 16px 36px rgba(36,26,17,.35);max-width:calc(100vw - 28px)}
+  .toast.show{display:flex;animation:toast-in .3s ease}
+  @keyframes toast-in{from{transform:translate(-50%,90px)}to{transform:translate(-50%,0)}}
+  .toast button{background:var(--green);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:10px 18px;min-height:42px;flex:none}
+  .toast button:hover{background:var(--green-d)}
+  @media(max-width:640px){
+    .toast{left:14px;right:14px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      transform:none;justify-content:space-between;
+      border-radius:22px;padding:12px 12px 12px 18px;font-size:14px;gap:12px}
+    @keyframes toast-in{from{transform:translateY(110px)}to{transform:none}}
+    .cart-items{padding:4px 18px}.cart-head,.cart-foot{padding-left:18px;padding-right:18px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.cart-count.bump,.cart-float-count.bump{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <a class="logo" href="#/" aria-label="VELLORA Móveis — início">
+      <span class="v">V</span>
+      <span><span class="name">VELLORA</span><div class="sub">MÓVEIS</div></span>
+    </a>
+    <nav class="main" id="main-nav" aria-label="Menu principal">
+      <a href="#/" class="on">Início</a>
+      <a href="#categorias">Categorias <span aria-hidden="true">▾</span></a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <label class="search" id="search-box">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="search-input" type="search" placeholder="Pesquisar móveis..." aria-label="Pesquisar móveis">
+    </label>
+    <div class="head-icons">
+      <button class="icon-btn" id="search-toggle" aria-label="Pesquisar móveis">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      </button>
+      <a class="icon-btn" href="#sobre" aria-label="Sobre a VELLORA">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>
+      </a>
+      <button class="icon-btn" id="cart-open" aria-label="Abrir carrinho" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+        <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+      </button>
+      <button class="icon-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="home-view">
+  <div class="wrap">
+    <section class="hero" aria-label="Destaque VELLORA">
+      <div class="slide on"><img src="assets/sofa.jpg" alt="Sala de estar com sofá retrátil bege de canto"></div>
+      <div class="slide"><img src="assets/hero.jpg" alt="Sala elegante com sofá curvo bege e painel de madeira"></div>
+      <div class="slide"><img src="assets/kitchen.jpg" alt="Cozinha planejada com armários de madeira e ilha central" style="object-position:50% 55%"></div>
+      <div class="txt">
+        <p class="tag">VELLORA Móveis</p>
+        <h1>Conforto, elegância e qualidade para o seu lar.</h1>
+        <p>Móveis planejados e soluções que transformam ambientes.</p>
+        <a class="btn-tan" href="#destaques">Conheça nossa coleção <span aria-hidden="true">→</span></a>
+      </div>
+      <button class="arrow prev" id="hero-prev" aria-label="Foto anterior">‹</button>
+      <button class="arrow next" id="hero-next" aria-label="Próxima foto">›</button>
+      <div class="dots" id="hero-dots" aria-label="Fotos do destaque"></div>
+    </section>
+
+    <section class="cats" id="categorias" aria-label="Categorias de móveis">
+      <button class="cat-card" data-cat="sala" data-cat-name="Sala de Estar"><img src="assets/cat-1.jpg" alt="Sofá bege de sala de estar"><span>Sala<br>de Estar</span></button>
+      <button class="cat-card" data-cat="quarto" data-cat-name="Quarto"><img src="assets/cat-2.jpg" alt="Cama de madeira com roupa de cama bege"><span>Quarto</span></button>
+      <button class="cat-card" data-cat="jantar" data-cat-name="Sala de Jantar"><img src="assets/cat-3.jpg" alt="Mesa de jantar redonda de madeira com cadeiras"><span>Sala de Jantar</span></button>
+      <button class="cat-card" data-cat="cozinha" data-cat-name="Cozinha"><img src="assets/cat-4.jpg" alt="Armários de cozinha planejada em madeira clara"><span>Cozinha</span></button>
+      <button class="cat-card" data-cat="poltronas" data-cat-name="Poltronas"><img src="assets/cat-5.jpg" alt="Poltrona estofada bege"><span>Poltronas</span></button>
+      <button class="cat-card" data-cat="rack" data-cat-name="Rack"><img src="assets/cat-6.jpg" alt="Rack de madeira com TV"><span>Rack</span></button>
+      <button class="cat-card" data-cat="comodas" data-cat-name="Cômodas"><img src="assets/cat-7.jpg" alt="Cômoda de madeira clara com decoração"><span>Cômodas</span></button>
+      <button class="cat-card" data-cat="decoracao" data-cat-name="Decoração"><img src="assets/cat-8.jpg" alt="Planta decorativa em vaso"><span>Decoração</span></button>
+    </section>
+
+    <section class="section" id="destaques">
+      <div class="sec-head">
+        <div>
+          <p class="tag" id="destaques-tag">Nossos destaques</p>
+          <h2 id="destaques-title">Móveis que transformam<br>seu ambiente</h2>
+        </div>
+        <button class="btn-black" id="ver-todos">Ver todos <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="no-results" id="no-results">Nenhum móvel encontrado. Tente “sofá”, “poltrona”, “mesa” ou “cozinha”.</p>
+    </section>
+
+    <section class="trust-bar" aria-label="Diferenciais VELLORA">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>
+        Compra Segura
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>
+        Pagamento Facilitado
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l3 3v4h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        Entrega para todo o Brasil
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/><path d="M19.5 19.5c0 1.7-1.6 2.5-4 2.5"/></svg>
+        Atendimento Especializado
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="ph"><img src="assets/hero.jpg" alt="Ambiente VELLORA com sofá curvo bege, poltrona e painel de madeira iluminado"></div>
+      <div class="txt">
+        <p class="tag">Sobre nós</p>
+        <h2>Móveis soltos e planejados, do projeto à montagem</h2>
+        <p>A VELLORA cria móveis sob medida e peças prontas para a sua casa: você escolhe, a gente projeta nas medidas do seu espaço, fabrica, entrega e monta com equipe própria. Tudo fechado direto na conversa, sem burocracia.</p>
+        <div><a class="btn-tan" href="#destaques">Conheça nossos móveis <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+  </div>
+
+  <footer id="contato">
+    <div class="wrap">
+      <div class="foot-in">
+        <div>
+          <div class="name">VELLORA</div>
+          <div class="sub">MÓVEIS</div>
+          <p>Móveis soltos e planejados sob medida. Conforto, elegância e qualidade para o seu lar.</p>
+        </div>
+        <div class="col">
+          <h4>Navegação</h4>
+          <a href="#/">Início</a>
+          <a href="#categorias">Categorias</a>
+          <a href="#destaques">Destaques</a>
+          <a href="#sobre">Sobre nós</a>
+        </div>
+        <div class="col">
+          <h4>Contato</h4>
+          <a data-wa="Olá! Vi o site da VELLORA e quero falar sobre um móvel." target="_blank" rel="noopener">WhatsApp: (21) 98250-6404</a>
+          <a href="#destaques">Ver produtos</a>
+          <a href="#categorias">Categorias</a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© VELLORA Móveis</span>
+        <span>Compra segura · Pix ou cartão em até 10x</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<main id="product-view" class="wrap" aria-live="polite"></main>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+  <div class="cart-head">
+    <div>
+      <h2 id="cart-title">Seu carrinho</h2>
+      <p id="cart-subtitle">Nenhum móvel ainda</p>
+    </div>
+    <button class="cart-close" id="cart-close" aria-label="Fechar carrinho">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-foot" id="cart-foot" hidden>
+    <div class="cart-data">
+      <label>Seu nome (opcional)
+        <input id="cart-name" type="text" autocomplete="name" placeholder="Como te chamamos?">
+      </label>
+      <label>CEP de entrega (opcional)
+        <input id="cart-cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000">
+      </label>
+    </div>
+    <div class="cart-total">
+      <span class="lbl" id="cart-total-label">Subtotal</span>
+      <span class="val" id="cart-total-val">R$ 0,00</span>
+    </div>
+    <p class="cart-install" id="cart-install"></p>
+    <a class="btn-wa full" id="cart-wa" target="_blank" rel="noopener"></a>
+    <p class="cart-note">A ficha completa do pedido vai pronta na mensagem — produto, opção, quantidade e valores. É só apertar enviar no WhatsApp.</p>
+    <div class="cart-links">
+      <button type="button" id="cart-continue">← Continuar comprando</button>
+      <button type="button" class="clear" id="cart-clear">Esvaziar carrinho</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toast-text">Adicionado ao carrinho</span>
+  <button type="button" id="toast-open">Ver carrinho</button>
+</div>
+
+<button type="button" class="cart-float" id="cart-float" aria-label="Abrir carrinho, vazio" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+  <span>Carrinho</span>
+  <span class="cart-float-count" id="cart-float-count" aria-hidden="true">0</span>
+</button>
+
+<script>
+var WA_NUMBER = "5521982506404";
+var WA_ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.2C7.5 10.4 11.3 6.6 16 6.6s8.5 3.8 8.5 8.5-3.8 9.7-8.5 9.7zm4.7-6.5c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.9 7.9 0 0 1-3.9-3.4c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a13.6 13.6 0 0 0 5.3 4.7c1.9.9 2.3.9 3.1.8.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>';
+function waLink(msg){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg); }
+function brl(v){ return "R$ " + v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+var BAG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>';
+
+var PRODUCTS = {
+  "sofa-retratil": {
+    name:"Sofá Retrátil e Reclinável", cat:"sala", catName:"Sala de Estar", price:2499, from:false,
+    img:"assets/sofa.jpg", pos:"50% 50%", alt:"Sofá retrátil e reclinável bege de canto em sala clara",
+    sub:"Assentos retráteis, encosto macio e tecido premium. Conforto de cinema com presença de peça de design.",
+    desc:"Feito para você esticar as pernas e relaxar de verdade: assentos retráteis, encostos reclináveis e tecido premium em tom bege que combina com qualquer sala. Estrutura reforçada, acabamento caprichado e aquele visual que muda o ambiente inteiro.",
+    optLabel:"Cor do tecido", options:["Bege","Areia","Cinza claro","Marrom"],
+    specs:["Assentos retráteis e encostos reclináveis","Tecido premium de alta durabilidade","Estrutura reforçada em madeira","Entrega e montagem com equipe própria"],
+    medidas:"Fazemos também sob medida. Chame no WhatsApp e passe a largura da sua sala que a gente monta a proposta certinha."
+  },
+  "guarda-roupa-planejado": {
+    name:"Guarda-Roupa Planejado", cat:"quarto planejado", catName:"Quarto · Planejado", price:3899, from:true,
+    img:"assets/wardrobe.jpg", pos:"50% 35%", alt:"Guarda-roupa planejado de madeira com penteadeira e espelho iluminado",
+    sub:"Portas até o teto, penteadeira com espelho iluminado e cada centímetro do quarto aproveitado.",
+    desc:"Um quarto organizado do seu jeito: projetamos nas medidas exatas do seu espaço, no acabamento que você escolher, com penteadeira, espelho iluminado e divisão interna pensada para a sua rotina. Da medição à instalação, tudo com a nossa equipe.",
+    optLabel:"Acabamento", options:["Madeira natural","Carvalho","Branco fosco","Grafite"],
+    specs:["Projeto sob medida para o seu quarto","Penteadeira com espelho e iluminação","Ferragens com amortecimento","Medição e instalação com equipe própria"],
+    medidas:"Sob medida: medimos o seu quarto e projetamos no tamanho exato. O valor final depende das medidas — peça o orçamento no WhatsApp."
+  },
+  "mesa-de-jantar-6-lugares": {
+    name:"Mesa de Jantar 6 Lugares", cat:"jantar", catName:"Sala de Jantar", price:1799, from:false,
+    img:"assets/table.jpg", pos:"50% 50%", alt:"Mesa de jantar redonda de madeira com seis cadeiras estofadas bege",
+    sub:"Tampo redondo em madeira, base central e seis cadeiras estofadas. O ponto de encontro da casa.",
+    desc:"Para o almoço de domingo durar a tarde inteira: tampo redondo em madeira de alta resistência, base central que libera espaço para as pernas e seis cadeiras estofadas confortáveis. Conjunto completo, pronto para receber a família.",
+    optLabel:"Acabamento da madeira", options:["Madeira escura","Madeira natural","Carvalho claro"],
+    specs:["Acomoda 6 pessoas com conforto","Tampo em madeira de alta resistência","Cadeiras estofadas inclusas no conjunto","Entrega e montagem com equipe própria"],
+    medidas:"Quer outro tamanho ou formato? Fazemos sob medida — chame no WhatsApp e conte como é o seu espaço."
+  },
+  "cozinha-planejada": {
+    name:"Cozinha Planejada", cat:"cozinha planejado", catName:"Cozinha · Planejado", price:7499, from:true,
+    img:"assets/kitchen.jpg", pos:"50% 55%", alt:"Cozinha planejada com armários de madeira, ilha e bancada premium",
+    sub:"Armários em madeira, ilha central e bancada premium, desenhados para o seu espaço e o seu jeito de cozinhar.",
+    desc:"A cozinha dos seus sonhos, do projeto à instalação: desenhamos em 3D antes de fabricar, com armários em madeira, ilha central, bancada premium e ferragens com amortecimento. Você aprova o projeto, a gente fabrica e instala.",
+    optLabel:"Acabamento", options:["Madeira + preto","Madeira natural","Branco + madeira","Grafite fosco"],
+    specs:["Projeto 3D antes da fabricação","Ilha central e bancada premium","Ferragens com amortecimento","Medição, fabricação e instalação completas"],
+    medidas:"Sob medida: medimos a sua cozinha e projetamos no tamanho exato. O valor final depende das medidas — peça o orçamento no WhatsApp."
+  },
+  "poltrona-estofada": {
+    name:"Poltrona Estofada", cat:"poltronas sala", catName:"Poltronas", price:899, from:false,
+    img:"assets/poltrona.jpg", pos:"50% 50%", alt:"Poltrona estofada bege com braços curvos e pés de madeira",
+    sub:"Braços curvos, assento macio e tecido premium. O cantinho de leitura que a sua sala merece.",
+    desc:"Aquela poltrona que abraça: assento e encosto bem estofados, braços curvos e tecido premium em tom bege que combina com o sofá e com qualquer decoração. Perfeita para o cantinho de leitura, o quarto ou para completar a sala.",
+    optLabel:"Cor do tecido", options:["Bege","Areia","Cinza claro","Marrom"],
+    specs:["Assento e encosto estofados","Tecido premium de alta durabilidade","Estrutura reforçada em madeira","Entrega e montagem com equipe própria"],
+    medidas:"Quer em outro tamanho ou tecido? Fazemos sob medida — chame no WhatsApp e conte como é o seu espaço."
+  },
+  "rack-para-tv": {
+    name:"Rack para TV", cat:"rack sala", catName:"Rack", price:1199, from:false,
+    img:"assets/rack.jpg", pos:"50% 42%", alt:"Rack de madeira para TV com nichos e gavetas em sala clara",
+    sub:"Madeira, nichos para os aparelhos e espaço de sobra para organizar a sala sem bagunça.",
+    desc:"A TV no lugar certo e a sala organizada: rack em madeira com nichos para aparelhos, gavetas para guardar o que fica espalhado e tampo resistente para a TV e a decoração. Visual limpo que combina com qualquer sala.",
+    optLabel:"Acabamento da madeira", options:["Madeira natural","Carvalho","Branco fosco"],
+    specs:["Nichos para TV, som e aparelhos","Gavetas para organização","Tampo em madeira de alta resistência","Entrega e montagem com equipe própria"],
+    medidas:"Fazemos também sob medida para a sua parede. Chame no WhatsApp e passe a largura que a gente monta a proposta certinha."
+  },
+  "comoda-de-madeira": {
+    name:"Cômoda de Madeira", cat:"comodas quarto", catName:"Cômodas", price:1499, from:false,
+    img:"assets/comoda.jpg", pos:"55% 45%", alt:"Cômoda de madeira clara com seis gavetas e decoração sobre o tampo",
+    sub:"Gavetas espaçosas, madeira clara e acabamento caprichado para o quarto ou a sala.",
+    desc:"Organização com charme: gavetas espaçosas com corrediças suaves, madeira clara e tampo perfeito para espelho, luminária e decoração. Funciona no quarto, no closet ou como aparador na sala.",
+    optLabel:"Acabamento da madeira", options:["Madeira clara","Carvalho","Branco fosco"],
+    specs:["Gavetas espaçosas com corrediças suaves","Madeira de alta resistência","Acabamento caprichado em todos os lados","Entrega e montagem com equipe própria"],
+    medidas:"Quer mais gavetas ou outro tamanho? Fazemos sob medida — chame no WhatsApp e conte como é o seu espaço."
+  },
+  "vaso-decorativo": {
+    name:"Vaso Decorativo com Planta", cat:"decoracao sala", catName:"Decoração", price:149, from:true,
+    img:"assets/vaso.jpg", pos:"50% 42%", alt:"Vaso decorativo de madeira com planta verde em ambiente claro",
+    sub:"O toque verde que muda o ambiente: vaso decorativo com planta para sala, quarto ou varanda.",
+    desc:"Um toque de verde muda qualquer ambiente. Vaso decorativo com planta, pronto para colocar na sala, no quarto, na varanda ou ao lado do rack. Escolha o tamanho e a gente entrega junto com o seu móvel ou separado.",
+    optLabel:"Tamanho", options:["Pequeno","Médio","Grande"],
+    specs:["Vaso decorativo com planta","Combina com sala, quarto e varanda","Três tamanhos para o seu espaço","Entrega junto com o seu móvel ou separado"],
+    medidas:"O valor é do tamanho pequeno; médio e grande a gente confirma no WhatsApp junto com o fechamento."
+  }
+};
+var ORDER = ["sofa-retratil","guarda-roupa-planejado","mesa-de-jantar-6-lugares","cozinha-planejada","poltrona-estofada","rack-para-tv","comoda-de-madeira","vaso-decorativo"];
+var FEATURED = ORDER.slice(0, 4);
+
+function priceTxt(p){ return (p.from ? "a partir de " : "") + brl(p.price); }
+
+/* ---------- Carrinho ---------- */
+var cart = []; /* {slug, opt, qty} */
+function cartCount(){ return cart.reduce(function(n,i){ return n + i.qty; }, 0); }
+function cartTotal(){ return cart.reduce(function(n,i){ return n + PRODUCTS[i.slug].price * i.qty; }, 0); }
+function cartHasFrom(){ return cart.some(function(i){ return PRODUCTS[i.slug].from; }); }
+
+function cartMsg(){
+  var name = document.getElementById("cart-name").value.trim();
+  var cep = document.getElementById("cart-cep").value.trim();
+  var total = cartTotal();
+  var lines = [
+    "Olá, VELLORA! Montei meu pedido no site e quero finalizar:",
+    "",
+    "*PEDIDO — VELLORA MÓVEIS*",
+    "——————————"
+  ];
+  cart.forEach(function(item, idx){
+    var p = PRODUCTS[item.slug];
+    lines.push(
+      "",
+      "*" + (idx + 1) + ") " + p.name + "*",
+      "• Categoria: " + p.catName,
+      "• " + p.optLabel + ": " + item.opt,
+      "• Quantidade: " + item.qty + " x " + priceTxt(p),
+      "• Subtotal do item: " + (p.from ? "a partir de " : "") + brl(p.price * item.qty),
+      "• Sobre o produto: " + p.sub
+    );
+  });
+  lines.push(
+    "",
+    "——————————",
+    "*RESUMO DO PEDIDO*",
+    "• Itens: " + cartCount(),
+    "• " + (cartHasFrom() ? "Subtotal estimado" : "Subtotal") + ": " +
+      (cartHasFrom() ? "a partir de " : "") + brl(total) + " no Pix",
+    "• No cartão: em até 10x de " + brl(total / 10)
+  );
+  if (cartHasFrom()) lines.push("• Obs.: há item sob medida no pedido, o valor final é confirmado após as medidas.");
+  if (name) lines.push("• Nome: " + name);
+  if (cep) lines.push("• CEP para entrega: " + cep);
+  lines.push("", "Pode confirmar disponibilidade, prazo de entrega e montagem e me passar os próximos passos?");
+  return lines.join("\n");
+}
+
+var toastTimer = null;
+function showToast(text){
+  var toast = document.getElementById("toast");
+  document.getElementById("toast-text").textContent = text;
+  toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 4200);
+}
+function addToCart(slug, opt, qty){
+  var p = PRODUCTS[slug];
+  opt = opt || p.options[0];
+  qty = qty || 1;
+  var found = null;
+  cart.forEach(function(i){ if (i.slug === slug && i.opt === opt) found = i; });
+  if (found) found.qty += qty; else cart.push({slug:slug, opt:opt, qty:qty});
+  renderCart(true);
+  showToast(p.name + " no carrinho");
+}
+function renderCart(bump){
+  var count = cartCount();
+  var badge = document.getElementById("cart-count");
+  badge.textContent = count;
+  badge.classList.toggle("show", count > 0);
+  var floatBtn = document.getElementById("cart-float");
+  var floatCount = document.getElementById("cart-float-count");
+  floatCount.textContent = count;
+  floatBtn.classList.toggle("has-items", count > 0);
+  var cartLabel = count
+    ? "Abrir carrinho, " + count + (count === 1 ? " item" : " itens")
+    : "Abrir carrinho, vazio";
+  document.getElementById("cart-open").setAttribute("aria-label", cartLabel);
+  floatBtn.setAttribute("aria-label", cartLabel);
+  if (bump && count) {
+    [badge, floatCount].forEach(function(el){
+      el.classList.remove("bump");
+      void el.offsetWidth;
+      el.classList.add("bump");
+    });
+  }
+  document.getElementById("cart-subtitle").textContent = count
+    ? count + (count === 1 ? " móvel selecionado" : " móveis selecionados")
+    : "Nenhum móvel ainda";
+  var box = document.getElementById("cart-items");
+  if (!cart.length) {
+    box.innerHTML =
+      '<div class="cart-empty">' + BAG_ICON +
+      '<h3>Seu carrinho está vazio</h3>' +
+      '<p>Escolha um móvel e toque em “Adicionar ao carrinho”. Depois é só enviar o pedido pronto pelo WhatsApp.</p>' +
+      '<button type="button" class="btn-black" id="cart-browse">Ver os móveis →</button></div>';
+    document.getElementById("cart-browse").addEventListener("click", function(){
+      closeCart();
+      goHomeThen(function(){ document.getElementById("destaques").scrollIntoView({behavior:"smooth"}); });
+    });
+  } else {
+    box.innerHTML = cart.map(function(item, idx){
+      var p = PRODUCTS[item.slug];
+      return '<div class="cart-item">' +
+        '<a class="ph" href="#/' + item.slug + '" data-cart-goto aria-label="Ver ' + p.name + '">' +
+          '<img src="' + p.img + '" alt="' + p.alt + '" style="object-position:' + p.pos + '"></a>' +
+        '<div>' +
+          '<h3>' + p.name + '</h3>' +
+          '<p class="meta">' + p.catName + '<br>' + p.optLabel + ': <b>' + item.opt + '</b></p>' +
+          '<div class="line">' +
+            '<span class="qty" role="group" aria-label="Quantidade de ' + p.name + '">' +
+              '<button type="button" data-cart-dec="' + idx + '" aria-label="Diminuir quantidade">−</button>' +
+              '<output>' + item.qty + '</output>' +
+              '<button type="button" data-cart-inc="' + idx + '" aria-label="Aumentar quantidade">+</button>' +
+            '</span>' +
+            '<span class="line-total">' + (p.from ? "a partir de " : "") + brl(p.price * item.qty) + '</span>' +
+          '</div>' +
+          '<p class="unit">' + priceTxt(p) + ' cada</p>' +
+          '<button type="button" class="cart-remove" data-cart-remove="' + idx + '">Remover</button>' +
+        '</div></div>';
+    }).join("");
+  }
+  var foot = document.getElementById("cart-foot");
+  foot.hidden = !cart.length;
+  if (cart.length) {
+    var total = cartTotal();
+    document.getElementById("cart-total-label").textContent =
+      cartHasFrom() ? "Subtotal estimado" : "Subtotal";
+    document.getElementById("cart-total-val").textContent =
+      (cartHasFrom() ? "a partir de " : "") + brl(total);
+    document.getElementById("cart-install").textContent =
+      "no Pix · ou em até 10x de " + brl(total / 10) + " no cartão";
+    var wa = document.getElementById("cart-wa");
+    wa.innerHTML = WA_ICON + "<span>Enviar pedido no WhatsApp</span>";
+    wa.href = waLink(cartMsg());
+  }
+}
+function openCart(){
+  renderCart(false);
+  document.getElementById("cart-overlay").classList.add("open");
+  var drawer = document.getElementById("cart-drawer");
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  document.getElementById("toast").classList.remove("show");
+  document.body.style.overflow = "hidden";
+  document.getElementById("cart-close").focus();
+}
+function closeCart(){
+  document.getElementById("cart-overlay").classList.remove("open");
+  var drawer = document.getElementById("cart-drawer");
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function cardHTML(slug){
+  var p = PRODUCTS[slug];
+  return '<article class="card" data-cats="'+p.cat+'" data-featured="'+(FEATURED.indexOf(slug) !== -1 ? "1" : "0")+'" data-name="'+(p.name+" "+p.catName).toLowerCase()+'">' +
+    '<a class="card-link" href="#/'+slug+'" aria-label="Ver produto: '+p.name+' — foto, descrição e preço">' +
+    '<span class="ph"><img src="'+p.img+'" alt="'+p.alt+'" style="object-position:'+p.pos+'"></span>' +
+    '<span class="info"><span>' +
+      '<h3>'+p.name+'</h3>' +
+      (p.from ? '<p class="from">a partir de</p>' : '') +
+      '<p class="price">'+brl(p.price)+'</p>' +
+      '<span class="ver">Ver produto →</span>' +
+    '</span>' +
+    '<span class="go" aria-hidden="true">→</span>' +
+    '</span></a>' +
+    '<div class="card-actions"><button type="button" class="add-btn" data-add="'+slug+'" ' +
+      'aria-label="Adicionar '+p.name+' ao carrinho">'+BAG_ICON+'<span>Adicionar ao carrinho</span></button></div>' +
+    '</article>';
+}
+document.getElementById("grid").innerHTML = ORDER.map(cardHTML).join("");
+
+var activeCat = "todos";
+var showAll = false;
+function applyFilter(){
+  var q = document.getElementById("search-input").value.trim().toLowerCase();
+  var visible = 0;
+  document.querySelectorAll("#grid .card").forEach(function(card){
+    var okCat = activeCat !== "todos"
+      ? card.getAttribute("data-cats").split(" ").indexOf(activeCat) !== -1
+      : (showAll || q || card.getAttribute("data-featured") === "1");
+    var okQ = !q || card.getAttribute("data-name").indexOf(q) !== -1;
+    var show = okCat && okQ;
+    card.style.display = show ? "" : "none";
+    if (show) visible++;
+  });
+  document.getElementById("no-results").style.display = visible ? "none" : "block";
+}
+function goHomeThen(fn){
+  if (document.body.classList.contains("on-product")) { location.hash = "#/"; setTimeout(fn, 60); }
+  else fn();
+}
+function setSectionTitle(catName){
+  var tag = document.getElementById("destaques-tag");
+  var title = document.getElementById("destaques-title");
+  if (catName) { tag.textContent = "Categoria"; title.textContent = catName; }
+  else { tag.textContent = "Nossos destaques"; title.innerHTML = "Móveis que transformam<br>seu ambiente"; }
+}
+document.querySelectorAll(".cat-card[data-cat]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var cat = btn.getAttribute("data-cat");
+    var already = activeCat === cat;
+    activeCat = already ? "todos" : cat;
+    showAll = false;
+    document.getElementById("ver-todos").innerHTML = 'Ver todos <span aria-hidden="true">→</span>';
+    document.querySelectorAll(".cat-card").forEach(function(b){ b.classList.toggle("sel", !already && b === btn); });
+    setSectionTitle(already ? null : btn.getAttribute("data-cat-name"));
+    goHomeThen(function(){
+      applyFilter();
+      document.getElementById("destaques").scrollIntoView({behavior:"smooth"});
+    });
+  });
+});
+document.getElementById("ver-todos").addEventListener("click", function(){
+  showAll = !(showAll && activeCat === "todos");
+  activeCat = "todos";
+  document.getElementById("search-input").value = "";
+  document.querySelectorAll(".cat-card").forEach(function(b){ b.classList.remove("sel"); });
+  setSectionTitle(null);
+  this.innerHTML = showAll ? 'Ver menos <span aria-hidden="true">↑</span>' : 'Ver todos <span aria-hidden="true">→</span>';
+  applyFilter();
+});
+document.getElementById("search-input").addEventListener("input", function(){
+  goHomeThen(applyFilter);
+});
+
+var menuBtn = document.getElementById("menu-btn");
+menuBtn.addEventListener("click", function(){
+  var nav = document.getElementById("main-nav");
+  var open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.querySelectorAll("#main-nav a").forEach(function(a){
+  a.addEventListener("click", function(){ document.getElementById("main-nav").classList.remove("open"); });
+});
+document.getElementById("search-toggle").addEventListener("click", function(){
+  var box = document.getElementById("search-box");
+  box.classList.toggle("open");
+  if (box.classList.contains("open")) document.getElementById("search-input").focus();
+});
+
+var slides = document.querySelectorAll(".hero .slide");
+var dotsBox = document.getElementById("hero-dots");
+var cur = 0, timer = null;
+slides.forEach(function(_, i){
+  var d = document.createElement("button");
+  d.setAttribute("aria-label", "Foto " + (i + 1) + " do destaque");
+  if (i === 0) d.className = "on";
+  d.addEventListener("click", function(){ showSlide(i); restart(); });
+  dotsBox.appendChild(d);
+});
+function showSlide(i){
+  cur = (i + slides.length) % slides.length;
+  slides.forEach(function(s, j){ s.classList.toggle("on", j === cur); });
+  dotsBox.querySelectorAll("button").forEach(function(d, j){ d.classList.toggle("on", j === cur); });
+}
+function restart(){
+  if (timer) clearInterval(timer);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    timer = setInterval(function(){ showSlide(cur + 1); }, 6000);
+  }
+}
+document.getElementById("hero-prev").addEventListener("click", function(){ showSlide(cur - 1); restart(); });
+document.getElementById("hero-next").addEventListener("click", function(){ showSlide(cur + 1); restart(); });
+restart();
+
+function renderProduct(slug){
+  var p = PRODUCTS[slug];
+  var chosen = p.options[0];
+  var others = FEATURED.filter(function(s){ return s !== slug; })
+    .concat(ORDER.filter(function(s){ return s !== slug && FEATURED.indexOf(s) === -1; })).slice(0, 3);
+  var views = [
+    {pos:p.pos, scale:"scale(1)", label:"Foto principal"},
+    {pos:"22% 50%", scale:"scale(1.35)", label:"Detalhe à esquerda"},
+    {pos:"78% 50%", scale:"scale(1.35)", label:"Detalhe à direita"}
+  ];
+  document.getElementById("product-view").innerHTML =
+    '<a class="back-link" href="#/">← Voltar para a loja</a>' +
+    '<nav class="crumb" aria-label="Você está aqui">' +
+      '<a href="#/">Início</a> <span>›</span> <a href="#destaques">'+p.catName.split(" · ")[0]+'</a> <span>›</span> <b>'+p.name+'</b>' +
+    '</nav>' +
+    '<section class="prod">' +
+      '<div class="gallery">' +
+        '<div class="main" id="gal-main">' +
+          '<img id="gal-img" src="'+p.img+'" alt="'+p.alt+'" style="object-position:'+p.pos+'">' +
+          '<span class="gal-count" id="gal-count">1 / '+views.length+'</span>' +
+          '<button type="button" class="gal-arrow prev" id="gal-prev" aria-label="Foto anterior de '+p.name+'">‹</button>' +
+          '<button type="button" class="gal-arrow next" id="gal-next" aria-label="Próxima foto de '+p.name+'">›</button>' +
+          '<div class="gal-dots" id="gal-dots" aria-label="Fotos de '+p.name+'">' +
+            views.map(function(v,i){
+              return '<button type="button" data-dot="'+i+'" class="'+(i===0?'on':'')+'" aria-label="'+v.label+'"></button>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="thumbs">' + views.map(function(v,i){
+          return '<button type="button" class="thumb'+(i===0?' on':'')+'" data-i="'+i+'" aria-label="'+v.label+' de '+p.name+'">' +
+            '<img src="'+p.img+'" alt="" style="object-position:'+v.pos+';transform:'+v.scale+'"></button>';
+        }).join("") + '</div>' +
+      '</div>' +
+      '<div>' +
+        '<p class="cat-name">'+p.catName+'</p>' +
+        '<h1>'+p.name+'</h1>' +
+        '<p class="sub">'+p.sub+'</p>' +
+        '<div class="price-box">' +
+          (p.from ? '<p class="from">a partir de</p>' : '<p class="from">por</p>') +
+          '<p class="price">'+brl(p.price)+' <small>no Pix</small></p>' +
+          '<p class="install">ou em até <b>10x de '+brl(p.price/10)+'</b> no cartão de crédito</p>' +
+        '</div>' +
+        '<p class="opt-label">'+p.optLabel+'</p>' +
+        '<div class="chips" role="group" aria-label="'+p.optLabel+'">' +
+          p.options.map(function(o,i){ return '<button type="button" class="chip'+(i===0?' sel':'')+'" data-opt="'+o+'">'+o+'</button>'; }).join("") +
+        '</div>' +
+        '<div class="qty-row"><p class="opt-label">Quantidade</p>' +
+          '<span class="qty" role="group" aria-label="Quantidade">' +
+            '<button type="button" id="qty-dec" aria-label="Diminuir quantidade">−</button>' +
+            '<output id="qty-out">1</output>' +
+            '<button type="button" id="qty-inc" aria-label="Aumentar quantidade">+</button>' +
+          '</span></div>' +
+        '<div class="buy-actions">' +
+          '<button type="button" class="btn-cart" id="prod-add">'+BAG_ICON+'<span>Adicionar ao carrinho</span></button>' +
+        '</div>' +
+        '<p class="cart-note" style="text-align:left">Depois de adicionar, o número no carrinho flutuante ao lado mostra quantos móveis você já colocou. Toque nele para conferir e enviar o pedido pronto pelo WhatsApp.</p>' +
+        '<div class="trust"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>' +
+          '<p><b>Compra segura, direto com a VELLORA.</b> Você fecha tudo na conversa: pagamento, prazo, entrega e montagem.</p></div>' +
+        '<form class="frete" id="frete-form">' +
+          '<label for="cep">Consultar entrega e montagem</label>' +
+          '<div class="row"><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="Informe seu CEP" aria-label="Seu CEP">' +
+          '<button type="submit">Consultar</button></div>' +
+          '<p>A gente confirma prazo e valor da entrega direto no seu WhatsApp.</p>' +
+        '</form>' +
+      '</div>' +
+    '</section>' +
+    '<section class="details">' +
+      '<div class="desc-block"><h2>Descrição</h2><p>'+p.desc+'</p>' +
+        '<h4>Características</h4><ul>' + p.specs.map(function(s){ return '<li>'+s+'</li>'; }).join("") + '</ul>' +
+        '<h4>Medidas</h4><p>'+p.medidas+'</p></div>' +
+      '<div class="acc"><button type="button" aria-expanded="false">Formas de pagamento <span class="chev">+</span></button>' +
+        '<div class="body"><ul>' +
+        '<li><b>Pix:</b> '+brl(p.price)+(p.from?' (valor a partir de, conforme o projeto)':'')+'</li>' +
+        '<li><b>Cartão de crédito:</b> em até 10x de '+brl(p.price/10)+'</li>' +
+        '<li>Tudo combinado e confirmado na conversa do WhatsApp, antes de qualquer pagamento.</li>' +
+        '</ul></div></div>' +
+      '<div class="acc"><button type="button" aria-expanded="false">Entrega e montagem <span class="chev">+</span></button>' +
+        '<div class="body"><p>Entregamos para todo o Brasil e montamos com equipe própria. O prazo é confirmado no WhatsApp junto com o fechamento do pedido — nos planejados, ele conta a partir da aprovação do projeto e da medição.</p></div></div>' +
+    '</section>' +
+    '<section class="more"><div class="sec-head"><div><p class="tag">Nossos destaques</p><h2>Você também pode gostar</h2></div></div><div class="grid">' +
+      others.map(cardHTML).join("") +
+    '</div></section>';
+
+  var view = document.getElementById("product-view");
+  var qty = 1;
+  function updateQty(){
+    document.getElementById("qty-out").textContent = qty;
+  }
+  document.getElementById("qty-dec").addEventListener("click", function(){
+    if (qty > 1) { qty--; updateQty(); }
+  });
+  document.getElementById("qty-inc").addEventListener("click", function(){
+    if (qty < 99) { qty++; updateQty(); }
+  });
+  document.getElementById("prod-add").addEventListener("click", function(){
+    addToCart(slug, chosen, qty);
+  });
+  view.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      view.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel"); });
+      chip.classList.add("sel");
+      chosen = chip.getAttribute("data-opt");
+    });
+  });
+  var galCur = 0;
+  function setView(i){
+    galCur = (i + views.length) % views.length;
+    var v = views[galCur];
+    var img = document.getElementById("gal-img");
+    img.style.objectPosition = v.pos;
+    img.style.transform = v.scale;
+    view.querySelectorAll(".thumb").forEach(function(x, j){ x.classList.toggle("on", j === galCur); });
+    view.querySelectorAll("[data-dot]").forEach(function(x, j){ x.classList.toggle("on", j === galCur); });
+    document.getElementById("gal-count").textContent = (galCur + 1) + " / " + views.length;
+  }
+  view.querySelectorAll(".thumb").forEach(function(t){
+    t.addEventListener("click", function(){ setView(+t.getAttribute("data-i")); });
+  });
+  view.querySelectorAll("[data-dot]").forEach(function(d){
+    d.addEventListener("click", function(){ setView(+d.getAttribute("data-dot")); });
+  });
+  document.getElementById("gal-prev").addEventListener("click", function(){ setView(galCur - 1); });
+  document.getElementById("gal-next").addEventListener("click", function(){ setView(galCur + 1); });
+  var touchX = null;
+  var galMain = document.getElementById("gal-main");
+  galMain.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  galMain.addEventListener("touchend", function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 42) setView(galCur + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+  view.querySelectorAll(".acc > button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var acc = btn.parentElement;
+      var open = acc.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  document.getElementById("frete-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var cep = document.getElementById("cep").value.trim();
+    var msg = "Olá, VELLORA! Quero consultar entrega e montagem deste móvel:\n\n" +
+      "*FICHA DO PRODUTO*\n——————————\n*" + p.name + "*\n" +
+      "• Categoria: " + p.catName + "\n" +
+      "• " + p.optLabel + ": " + chosen + "\n" +
+      "• Quantidade: " + qty + "\n" +
+      "• Valor: " + priceTxt(p) + "\n" +
+      (cep ? "• CEP de entrega: " + cep + "\n" : "") +
+      "\nPode me passar prazo e valor da entrega e montagem?";
+    window.open(waLink(msg), "_blank", "noopener");
+  });
+  updateQty();
+  document.title = p.name + " — VELLORA Móveis";
+}
+
+function route(){
+  var hash = location.hash || "#/";
+  var m = hash.match(/^#\/([a-z0-9-]+)$/);
+  if (m && PRODUCTS[m[1]]) {
+    document.body.classList.add("on-product");
+    renderProduct(m[1]);
+    window.scrollTo({top:0, behavior:"instant"});
+  } else {
+    var wasProduct = document.body.classList.contains("on-product");
+    document.body.classList.remove("on-product");
+    if (wasProduct && (!hash || hash === "#/")) window.scrollTo({top:0, behavior:"instant"});
+    document.title = "VELLORA Móveis — Conforto, elegância e qualidade para o seu lar";
+    if (hash && hash !== "#/" && hash.length > 1) {
+      var el = document.querySelector(hash);
+      if (el) setTimeout(function(){ el.scrollIntoView({behavior:"smooth"}); }, 30);
+    }
+  }
+}
+window.addEventListener("hashchange", route);
+document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = waLink(a.getAttribute("data-wa")); });
+
+/* Cliques do carrinho (cards, gaveta e toast) */
+document.addEventListener("click", function(e){
+  var add = e.target.closest("[data-add]");
+  if (add) {
+    addToCart(add.getAttribute("data-add"), null, 1);
+    var label = add.querySelector("span");
+    var original = label.textContent;
+    add.classList.add("added");
+    label.textContent = "Adicionado ✓";
+    setTimeout(function(){ add.classList.remove("added"); label.textContent = original; }, 1600);
+    return;
+  }
+  var inc = e.target.closest("[data-cart-inc]");
+  if (inc) { var i1 = +inc.getAttribute("data-cart-inc"); if (cart[i1].qty < 99) cart[i1].qty++; renderCart(false); return; }
+  var dec = e.target.closest("[data-cart-dec]");
+  if (dec) {
+    var i2 = +dec.getAttribute("data-cart-dec");
+    cart[i2].qty--;
+    if (cart[i2].qty < 1) cart.splice(i2, 1);
+    renderCart(false);
+    return;
+  }
+  var rem = e.target.closest("[data-cart-remove]");
+  if (rem) { cart.splice(+rem.getAttribute("data-cart-remove"), 1); renderCart(false); return; }
+  if (e.target.closest("[data-cart-goto]")) closeCart();
+});
+document.getElementById("cart-open").addEventListener("click", openCart);
+document.getElementById("cart-float").addEventListener("click", openCart);
+document.getElementById("cart-close").addEventListener("click", closeCart);
+document.getElementById("cart-overlay").addEventListener("click", closeCart);
+document.getElementById("cart-continue").addEventListener("click", closeCart);
+document.getElementById("cart-clear").addEventListener("click", function(){ cart = []; renderCart(false); });
+document.getElementById("toast-open").addEventListener("click", openCart);
+["cart-name", "cart-cep"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", function(){ renderCart(false); });
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") closeCart();
+});
+
+applyFilter();
+renderCart(false);
+route();
+</script>
+</body>
+</html>
